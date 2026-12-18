@@ -1,0 +1,25 @@
+// ==UserScript==
+// @name         ViaLingo · 译语
+// @name:en      ViaLingo - Translator for Via Browser
+// @namespace    https://github.com/wzsfreenot666/vialingo
+// @version      @@VERSION@@
+// @description  为安卓 Via 浏览器打造的第三方翻译增强脚本：划词翻译、网页双语对照 / 全文翻译，可自由接入 29 个主流大模型与翻译 API（OpenAI 兼容、DeepSeek、通义千问、豆包、智谱、Kimi、Gemini、Claude、百度、有道、DeepL、微软等）
+// @description:en  A lightweight userscript that adds selection translation and full-page bilingual translation to Via Browser, with 29 pluggable LLM / translation API providers.
+// @author       ViaLingo
+// @license      MIT
+// @homepageURL  https://github.com/wzsfreenot666/vialingo
+// @supportURL   https://github.com/wzsfreenot666/vialingo/issues
+// @match        *://*/*
+// @run-at       document-idle
+// @grant        none
+// @noframes
+// ==/UserScript==
+
+/*
+ * ViaLingo (译语) - v@@VERSION@@
+ * 开源协议：MIT License
+ * 项目主页：https://github.com/wzsfreenot666/vialingo
+ *
+ * 说明：本脚本为 Via 浏览器内置的用户脚本环境设计（@grant none，页面上下文直接运行），
+ * 同时兼容 Tampermonkey / Violentmonkey 等桌面端油猴环境。
+ */

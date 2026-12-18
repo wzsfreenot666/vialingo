@@ -1,0 +1,23 @@
+{
+  "name": "vialingo",
+  "version": "0.2.1",
+  "description": "ViaLingo · 译语 — 为安卓 Via 浏览器打造的第三方翻译增强脚本（划词翻译 / 网页双语对照 / 29 个主流大模型与翻译 API 自由接入）",
+  "private": true,
+  "type": "module",
+  "homepage": "https://github.com/wzsfreenot666/vialingo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wzsfreenot666/vialingo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wzsfreenot666/vialingo/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:unit": "node tests/unit_test.mjs",
+    "test:e2e": "python3 tests/e2e_test.py",
+    "test": "npm run build && npm run test:unit && npm run test:e2e"
+  },
+  "keywords": ["userscript", "via-browser", "translation", "llm", "tampermonkey", "openai", "deepseek"],
+  "license": "MIT"
+}

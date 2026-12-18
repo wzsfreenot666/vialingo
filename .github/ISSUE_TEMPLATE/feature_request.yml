@@ -1,0 +1,19 @@
+name: 💡 功能建议 / 新增服务商
+description: 想要某个新功能，或希望接入某个翻译服务
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 需求或场景
+      description: 你遇到了什么不便？希望 ViaLingo 怎么帮你？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你的建议
+  - type: markdown
+    attributes:
+      value: |
+        如果希望**新增翻译服务商**，请尽量附上：服务名称、官网/API 文档地址、接口协议（如 OpenAI 兼容 / REST）、是否需要签名、是否支持浏览器跨域（CORS）、是否有免费额度。

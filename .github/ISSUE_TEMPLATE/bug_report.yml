@@ -1,0 +1,63 @@
+name: 🐛 Bug 反馈
+description: 脚本使用中出现了问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请**不要**在 Issue 中粘贴完整 API Key（可用 `sk-****` 代替）。
+  - type: input
+    id: version
+    attributes:
+      label: ViaLingo 版本
+      placeholder: 例如 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 浏览器与手机系统
+      placeholder: 例如 Via 5.x / Android 14；或桌面 Chrome 130 + Tampermonkey 5.x
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: 使用的翻译引擎
+      options:
+        - MyMemory（默认）
+        - Google 免费接口
+        - OpenAI 兼容大模型（DeepSeek / 通义千问 / 豆包 / 智谱 / Kimi / 硅基流动等）
+        - Gemini / Claude
+        - 百度翻译
+        - 有道智云
+        - DeepL
+        - 微软翻译
+        - Ollama / LM Studio / LibreTranslate / 自定义
+        - 其他 / 不确定
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望的结果是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: errors
+    attributes:
+      label: 报错信息 / 截图
+      description: 面板里的错误提示文字，或截图（请打码 Key）
+  - type: input
+    id: url
+    attributes:
+      label: 出问题的网页地址（如与特定网站有关）

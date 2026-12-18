@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 使用与安装文档
+    url: https://github.com/wzsfreenot666/vialingo/blob/main/docs/usage-via.md
+    about: 安卓 Via 安装步骤、常见问题与免费 API 推荐
+  - name: 🔌 服务商预设清单
+    url: https://github.com/wzsfreenot666/vialingo/blob/main/docs/providers.md
+    about: 29 个预设的字段、申请地址与 CORS 情况
