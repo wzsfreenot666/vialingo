@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v0.2.1
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release with userscript asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.tag || 'v0.2.1' }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" dist/vialingo.user.js --target main --title "ViaLingo $TAG" --notes "ViaLingo · 译语 $TAG — 为安卓 Via 浏览器打造的第三方翻译增强用户脚本。支持划词翻译、网页双语/替换翻译、29 个预设引擎、测速诊断与自由导入第三方 API。下载下方 vialingo.user.js，在 Via 用户脚本管理中导入即可。"
+          fi
