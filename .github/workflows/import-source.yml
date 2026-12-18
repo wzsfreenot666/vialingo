@@ -29,12 +29,11 @@ jobs:
         run: |
           rsync -a --delete \
             --exclude='.git' \
+            --exclude='.github/workflows' \
             --exclude='docs/screenshots' \
             --exclude='__pycache__' \
             --exclude='*.pyc' \
-            --exclude='.github/workflows/import-source.yml' \
             /tmp/vl-src/vialingo/ ./
-          git rm -q --ignore-unmatch .github/workflows/import-source.yml
 
       - name: Commit and push
         run: |
