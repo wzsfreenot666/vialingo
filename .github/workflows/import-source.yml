@@ -1,0 +1,46 @@
+name: Import source snapshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-source.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify snapshot
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/baSUtgaZaN" -o /tmp/vialingo.zip
+          echo "36b8c37288963db8f8831ed8e92a058cdcacc4f0f1b8edd6e042ebe974ba5a00  /tmp/vialingo.zip" | sha256sum -c -
+          rm -rf /tmp/vl-src && mkdir -p /tmp/vl-src
+          unzip -q /tmp/vialingo.zip -d /tmp/vl-src
+          ls /tmp/vl-src/vialingo | head
+
+      - name: Sync files
+        run: |
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='docs/screenshots' \
+            --exclude='__pycache__' \
+            --exclude='*.pyc' \
+            --exclude='.github/workflows/import-source.yml' \
+            /tmp/vl-src/vialingo/ ./
+          git rm -q --ignore-unmatch .github/workflows/import-source.yml
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "feat: publish ViaLingo v0.2.1 source, dist, docs and tests"
+          git push origin HEAD:main
